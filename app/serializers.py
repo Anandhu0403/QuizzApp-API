@@ -1,0 +1,19 @@
+from rest_framework import serializers
+from .models import Student,Question,QuestionOption
+class StudentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Student
+        fields=['id','username','score','status']
+
+
+
+class QuesionOptionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=QuestionOption
+        fields=['id','option','is_correct']
+
+class QuestionSerializer(serializers.ModelSerializer):
+    options=QuesionOptionSerializer(many=True,read_only=True)
+    class Meta:
+        model=Question
+        fields=['id','question','options']
